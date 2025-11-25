@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SITEHUB — A QUÉ NOS DEDICAMOS</title>
+<meta name="description" content="SiteHub - Ayudamos a crear páginas web, sistemas, roles y servicios para comunidades y proyectos." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#070617;
+    --bg2:#1b1237;
+    --accent:#00e6ff;
+    --accent-2:#7c4dff;
+    --card: rgba(255,255,255,0.03);
+    --glass: rgba(255,255,255,0.04);
+    --muted: #9be8ff;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  body{
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,77,255,0.08), transparent 8%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(0,230,255,0.04), transparent 12%),
+                linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#eafcff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* Header */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:22px 28px;
+    position:sticky;top:0;background:linear-gradient(180deg, rgba(0,0,0,0.18), transparent);
+    backdrop-filter: blur(6px);
+    z-index:40;border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:56px;height:56px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-family:Orbitron;color:#001;font-weight:700;
+    box-shadow:0 6px 30px rgba(124,77,255,0.12),0 0 30px rgba(0,230,255,0.04) inset;
+  }
+  .brand h1{font-size:18px;margin:0}
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;}
+  nav a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+  .btn-cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001;padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow:0 6px 30px rgba(0,230,255,0.08)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;padding:48px 6vw;align-items:center;}
+  .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:6px 10px;border-radius:999px;font-weight:700;color:#001}
+  .title{font-size:40px;margin:14px 0 12px;line-height:1.02}
+  .lead{color: #bfefff; margin-bottom:18px;max-width:60ch}
+  .features{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+
+  /* Right card */
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:14px;padding:20px;box-shadow:0 8px 40px rgba(2,6,23,0.6);
+  }
+  .hero-right h3{margin:0 0 8px}
+  .stats{display:flex;gap:12px;margin-top:12px}
+  .stat{flex:1;background:rgba(0,0,0,0.25);padding:12px;border-radius:10px;text-align:center}
+
+  /* Services */
+  .section{padding:40px 6vw}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .service{
+    background:var(--card);border:1px solid rgba(255,255,255,0.03);padding:18px;border-radius:12px;
+    transition:transform .25s ease,box-shadow .25s ease;min-height:160px;
+  }
+  .service:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+  .service h4{margin:8px 0;color:#e8ffff}
+  .service p{color:#bfe8f5;font-size:14px;line-height:1.4}
+
+  /* CTA strip */
+  .cta-strip{margin:36px 6vw;padding:20px;border-radius:12px;background:linear-gradient(90deg,rgba(0,230,255,0.06), rgba(124,77,255,0.04));display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid rgba(255,255,255,0.02)}
+  .cta-strip p{margin:0;font-weight:700;}
+  .small-muted{color:#9be8ff;font-size:13px}
+
+  /* FAQ & contact */
+  .two-col{display:grid;grid-template-columns:1fr 420px;gap:20px}
+  .faq .q{background:var(--glass);padding:12px;border-radius:10px;margin-bottom:10px}
+  form label{display:block;font-size:13px;margin-top:10px;color:var(--muted)}
+  form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eafcff}
+  form textarea{min-height:120px;resize:vertical}
+  .muted{color:#9be8ff;font-size:13px}
+
+  footer{padding:28px 6vw;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+
+  /* Responsiveness */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:20px;padding:28px 6vw}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .two-col{grid-template-columns:1fr}
+    nav{display:none}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .logo{width:46px;height:46px}
+    .title{font-size:28px}
+  }
+
+  /* subtle animated particles in background */
+  .particles{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0.25}
+  .particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#00e6ff66,#7c4dff22);filter:blur(14px);animation:float 8s linear infinite}
+  @keyframes float{0%{transform:translateY(0) translateX(0) scale(1)}50%{transform:translateY(-40px) translateX(40px) scale(1.2)}100%{transform:translateY(0) translateX(0) scale(1)}}
+
+</style>
+</head>
+<body>
+
+<!-- background particles -->
+<div class="particles" aria-hidden="true">
+  <div class="particle" style="width:200px;height:200px;left:5%;top:10%;animation-duration:12s;opacity:0.25"></div>
+  <div class="particle" style="width:140px;height:140px;left:80%;top:70%;animation-duration:9s;opacity:0.2"></div>
+  <div class="particle" style="width:100px;height:100px;left:50%;top:40%;animation-duration:14s;opacity:0.12"></div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="logo">SH</div>
+    <div>
+      <h1 style="margin:0;font-size:14px">SITEHUB</h1>
+      <div style="font-size:12px;color:var(--muted)">A QUÉ NOS DEDICAMOS</div>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="#que">Qué hacemos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#alianzas">Alianzas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn-ghost" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Contactar</button>
+    <button class="btn-cta" onclick="alert('¡Gracias! Contacta desde el formulario más abajo.')">Obtener presupuesto</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="que" aria-labelledby="hero-title">
+  <div>
+    <span class="eyebrow">SERVICIOS & PROYECTOS</span>
+    <h2 id="hero-title" class="title">A qué nos dedicamos — <span style="color:var(--accent)">SITEHUB</span></h2>
+    <p class="lead">
+      Ayudamos a comunidades, servidores y emprendedores a <strong>crear su propia web profesional</strong>, integrar sistemas,
+      obtener distintivos VIP, gestionar roles y lanzar proyectos digitales con soporte técnico continuo.
+    </p>
+
+    <div class="features" aria-hidden="false">
+      <span class="pill">Webs para servidores de rol</span>
+      <span class="pill">Sistemas VIP</span>
+      <span class="pill">Soporte técnico</span>
+      <span class="pill">Alianzas & afiliaciones</span>
+      <span class="pill">Herramientas personalizadas</span>
+    </div>
+
+    <div style="margin-top:20px;display:flex;gap:12px;">
+      <button class="btn-cta" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Pedir presupuesto</button>
+      <button class="btn-ghost" onclick="document.querySelector('#servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+    </div>
+  </div>
+
+  <aside class="card hero-right" aria-labelledby="hero-right-title">
+    <h3 id="hero-right-title">Rápido resumen</h3>
+    <p class="small-muted">Soluciones hechas a medida para comunidades, tiendas, portfolios y servidores de rol.</p>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat">
+        <div style="font-size:20px;font-weight:800">+150</div>
+        <div class="muted">Proyectos iniciados</div>
+      </div>
+      <div class="stat">
+        <div style="font-size:20px;font-weight:800">VIP</div>
+        <div class="muted">Beneficios exclusivos</div>
+      </div>
+      <div class="stat">
+        <div style="font-size:20px;font-weight:800">24/7</div>
+        <div class="muted">Soporte</div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <strong style="display:block">Oferta</strong>
+      <p class="muted" style="margin:8px 0 0;font-size:13px">Por alianza obten 1 VIP gratis en nuestra plataforma. Consultar condiciones.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- SERVICES -->
+<section id="servicios" class="section" aria-labelledby="servicios-title">
+  <h3 id="servicios-title" style="padding-left:6vw;margin-bottom:14px">Nuestros servicios</h3>
+
+  <div class="grid" role="list">
+    <article class="service" role="listitem" aria-labelledby="s1">
+      <div style="font-size:22px">🌐 Desarrollo Web</div>
+      <h4 id="s1">Páginas profesionales y a medida</h4>
+      <p>Diseñamos y programamos tu web (landing, paneles, integraciones con bots). Ideal para servidores de rol, comunidades y negocios.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Diseño responsive</li>
+        <li>Integración con Discord & Bots</li>
+        <li>Paneles de gestión</li>
+      </ul>
+    </article>
+
+    <article class="service" role="listitem" aria-labelledby="s2">
+      <div style="font-size:22px">🔒 Sistemas VIP</div>
+      <h4 id="s2">Roles, distintivos y acceso exclusivo</h4>
+      <p>Creamos sistemas de membresía VIP, gestión de roles, distintivos visuales y paneles de administración seguros.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Gestión de códigos</li>
+        <li>Panel admin</li>
+        <li>Contadores y expiración</li>
+      </ul>
+    </article>
+
+    <article class="service" role="listitem" aria-labelledby="s3">
+      <div style="font-size:22px">🛠️ Soporte & Mantenimiento</div>
+      <h4 id="s3">Soporte técnico continuo</h4>
+      <p>Soporte 24/7, resolución de incidencias, actualizaciones y backups regulares para tu proyecto.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Monitorización</li>
+        <li>Backups automáticos</li>
+        <li>Actualizaciones y mejoras</li>
+      </ul>
+    </article>
+
+    <article class="service" role="listitem" aria-labelledby="s4">
+      <div style="font-size:22px">🤝 Alianzas & Afiliaciones</div>
+      <h4 id="s4">Colaboraciones estratégicas</h4>
+      <p>Programas de alianza, promoción cruzada y beneficios exclusivos para servidores aliados.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>VIP por alianza</li>
+        <li>Visibilidad en nuestra web</li>
+        <li>Eventos conjuntos</li>
+      </ul>
+    </article>
+
+    <article class="service" role="listitem" aria-labelledby="s5">
+      <div style="font-size:22px">⚙️ Herramientas a medida</div>
+      <h4 id="s5">Bots, automatizaciones y utilidades</h4>
+      <p>Desarrollamos bots, scripts y automatizaciones para tareas repetitivas y enriquecimiento de la comunidad.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Generadores de códigos</li>
+        <li>Sistemas de eventos</li>
+        <li>Integraciones API</li>
+      </ul>
+    </article>
+
+    <article class="service" role="listitem" aria-labelledby="s6">
+      <div style="font-size:22px">🎨 Diseño & UX</div>
+      <h4 id="s6">Experiencia visual premium</h4>
+      <p>Diseño UI/UX profesional: temas, animaciones y estética premium para que tu proyecto destaque.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Temas exclusivos</li>
+        <li>Animaciones para VIP</li>
+        <li>Branding y assets</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip" aria-label="Call to action">
+  <div>
+    <p style="margin:0;font-size:18px">¿Listo para empezar tu proyecto?</p>
+    <div class="small-muted">Contacta con nuestro equipo y consigue una propuesta personalizada.</div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn-ghost" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Hablar con ventas</button>
+    <button class="btn-cta" onclick="alert('Gracias. Te contactaremos pronto. (Ejemplo)')">Solicitar presupuesto</button>
+  </div>
+</section>
+
+<!-- ALIANZAS / EXTRAS -->
+<section id="alianzas" class="section">
+  <h3 style="padding-left:6vw;margin-bottom:12px">Alianzas & Afiliaciones</h3>
+
+  <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;padding:0 6vw">
+    <div class="card" style="flex:1;min-width:320px">
+      <h4>¿Por qué aliarte con SITEHUB?</h4>
+      <ul style="color:var(--muted)">
+        <li>Exposición en nuestra página y redes</li>
+        <li>1 VIP de cortesía por alianza (oferta limitada)</li>
+        <li>Participación en eventos y promociones conjuntas</li>
+        <li>Acceso anticipado a nuevas herramientas</li>
+      </ul>
+    </div>
+
+    <div class="card" style="width:340px">
+      <h4>¿Cómo funciona?</h4>
+      <ol style="color:var(--muted);margin:0;padding-left:18px">
+        <li>Solicitas alianza desde el contacto.</li>
+        <li>Coordinamos condiciones y visibilidad.</li>
+        <li>Activamos la alianza y asignamos el VIP.</li>
+      </ol>
+      <div style="margin-top:12px"><button class="btn-cta" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Solicitar alianza</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ & Contact -->
+<section id="contacto" class="section" aria-labelledby="contacto-title">
+  <h3 id="contacto-title" style="padding-left:6vw;margin-bottom:14px">Preguntas frecuentes y contacto</h3>
+
+  <div class="two-col" style="padding:0 6vw">
+    <div>
+      <div class="faq">
+        <div class="q"><strong>¿Pueden crear una web para mi servidor de rol?</strong><div class="muted" style="margin-top:8px">Sí. Diseñamos y programamos webs para comunidades de rol, con paneles, roles y distintivos integrados.</div></div>
+        <div class="q"><strong>¿Cómo funciona el VIP por alianza?</strong><div class="muted" style="margin-top:8px">Al concretar una alianza, asignamos 1 VIP de cortesía y mostramos tu servidor en nuestra sección de aliados.</div></div>
+        <div class="q"><strong>¿Ofrecen soporte continuo?</strong><div class="muted" style="margin-top:8px">Sí. Tenemos planes de mantenimiento y soporte 24/7 según el acuerdo.</div></div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <h4>Contacto rápido</h4>
+      <p class="muted">Rellena el formulario y te responderemos en breve.</p>
+
+      <form id="contactForm" onsubmit="event.preventDefault(); sendContact();">
+        <label for="name">Nombre</label>
+        <input id="name" required placeholder="Tu nombre">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="correo@ejemplo.com">
+
+        <label for="topic">Asunto</label>
+        <input id="topic" placeholder="Ej: Alianza / Web / Soporte">
+
+        <label for="message">Mensaje</label>
+        <textarea id="message" placeholder="Cuéntanos tu idea..."></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn-cta" type="submit">Enviar mensaje</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('contactForm').reset()">Limpiar</button>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:8px;font-size:13px">También puedes contactarnos por Discord o abrir un ticket en nuestro servidor.</p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>SITEHUB</strong> · Desarrollo web • VIP • Alianzas
+  </div>
+  <div class="muted">© <span id="year"></span> SITEHUB · Hecho con ❤️</div>
+</footer>
+
+<script>
+  // small scripts: year, contact example, smooth scroll highlight
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function sendContact(){
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const topic = document.getElementById('topic').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    // Simulación de envío — aquí conectas tu API o correo
+    alert(`Gracias ${name || 'amigo/a'} — hemos recibido tu mensaje.\nAsunto: ${topic || 'General'}\nTe contactaremos al: ${email}`);
+    document.getElementById('contactForm').reset();
+  }
+
+  // tiny intersection animation for services
+  const services = document.querySelectorAll('.service');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.style.transform = 'translateY(0)';
+    });
+  }, {threshold:0.12});
+  services.forEach(s=>{ s.style.transform='translateY(20px)'; io.observe(s); });
+
+  // simple keyboard shortcut: press "A" to jump to alianzas
+  document.addEventListener('keydown', (e)=>{
+    if(e.key.toLowerCase()==='a' && !document.activeElement.matches('input,textarea')) {
+      document.querySelector('#alianzas').scrollIntoView({behavior:'smooth'});
+    }
+  });
+</script>
+
+</body>
+</html>
